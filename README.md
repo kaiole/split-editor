@@ -117,6 +117,14 @@ Pi `settings.json` uses a `splitEditor` object:
 }
 ```
 
+## Changing the editor
+
+[Prompt locking, pane lifetime and configuration](index.ts) are separate
+from [layout selection and tmux version checks](layout.ts). `npm test`
+covers [layout](test/layout.test.ts), not editor exit or recovery. For those,
+exercise the [three exit paths](#usage) with a disposable draft, and check
+that Ctrl+G still falls back to the built-in editor outside tmux.
+
 ## Notes
 
 - Outside tmux, Ctrl+G falls back to pi's built-in external editor.
